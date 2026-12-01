@@ -42,12 +42,12 @@
           </div>
           <div class="color-control">
             <label class="color-swatch-wrap" for="bgColor" title="选择背景颜色">
-              <input id="bgColor" type="color" value="#170F10">
+              <input id="bgColor" type="color" value="#0A0001">
               <span class="color-swatch" id="colorSwatch"></span>
             </label>
             <div class="color-value">
               <label for="bgHex">HEX</label>
-              <input id="bgHex" class="text-input mono" type="text" value="#170F10" maxlength="7" spellcheck="false">
+              <input id="bgHex" class="text-input mono" type="text" value="#0A0001" maxlength="7" spellcheck="false">
             </div>
           </div>
           <p class="hint">只影响合成预览与底色 PNG，不会写入透明噪点图层。</p>
@@ -85,7 +85,7 @@
           <div class="range-control">
             <div class="range-title">
               <label for="opacityMin">不透明度范围</label>
-              <span class="range-readout"><b id="opacityMinValue">1%</b><em>至</em><b id="opacityMaxValue">5%</b></span>
+              <span class="range-readout"><b id="opacityMinValue">1%</b><em>至</em><b id="opacityMaxValue">10%</b></span>
             </div>
             <div class="dual-fields">
               <div class="range-field">
@@ -94,7 +94,7 @@
               </div>
               <div class="range-field">
                 <small>最高不透明度</small>
-                <input id="opacityMax" type="range" min="0" max="100" step="1" value="5">
+                <input id="opacityMax" type="range" min="0" max="100" step="1" value="10">
               </div>
             </div>
             <p class="hint">每个已出现的颗粒都会独立抽取透明度。数值越低，噪点越暗、越不显眼。</p>

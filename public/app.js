@@ -58,7 +58,7 @@
   }
 
   function readConfig() {
-    const bg = parseHex(elements.bgHex.value) || parseHex(elements.bgColor.value) || { r: 23, g: 15, b: 16 };
+    const bg = parseHex(elements.bgHex.value) || parseHex(elements.bgColor.value) || { r: 10, g: 0, b: 1 };
     const width = Math.max(256, Math.min(8192, Math.round(Number(elements.canvasWidth.value) || 4096)));
     const height = Math.max(256, Math.min(8192, Math.round(Number(elements.canvasHeight.value) || 4096)));
     const densityMin = Number(elements.densityMin.value) / 100;
