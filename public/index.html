@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111014">
+  <meta name="description" content="A local-first visual noise canvas generator.">
+  <title>Brain Noise Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Brain Noise Studio">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>
+          <strong>Brain Noise Studio</strong>
+          <small>VISUAL NOISE CANVAS GENERATOR</small>
+        </span>
+      </a>
+      <div class="top-meta">
+        <span class="live-dot"></span>
+        <span>LOCAL GENERATION</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="control-panel">
+        <div class="panel-title">
+          <div>
+            <span class="eyebrow">CANVAS SETTINGS</span>
+            <h1>画布参数</h1>
+          </div>
+          <span class="sliders-icon" aria-hidden="true">☷</span>
+        </div>
+
+        <section class="control-section">
+          <div class="section-heading">
+            <span class="section-index">01</span>
+            <h2>背景颜色</h2>
+          </div>
+          <div class="color-control">
+            <label class="color-swatch-wrap" for="bgColor" title="选择背景颜色">
+              <input id="bgColor" type="color" value="#170F10">
+              <span class="color-swatch" id="colorSwatch"></span>
+            </label>
+            <div class="color-value">
+              <label for="bgHex">HEX</label>
+              <input id="bgHex" class="text-input mono" type="text" value="#170F10" maxlength="7" spellcheck="false">
+            </div>
+          </div>
+          <p class="hint">只影响合成预览与底色 PNG，不会写入透明噪点图层。</p>
+        </section>
+
+        <section class="control-section">
+          <div class="section-heading">
+            <span class="section-index">02</span>
+            <h2>噪点分布</h2>
+          </div>
+          <div class="range-control">
+            <div class="range-title">
+              <label for="densityMin">密度范围</label>
+              <span class="range-readout"><b id="densityMinValue">80%</b><em>至</em><b id="densityMaxValue">99%</b></span>
+            </div>
+            <div class="dual-fields">
+              <div class="range-field">
+                <small>最小密度</small>
+                <input id="densityMin" type="range" min="0" max="100" step="1" value="80">
+              </div>
+              <div class="range-field">
+                <small>最大密度</small>
+                <input id="densityMax" type="range" min="0" max="100" step="1" value="99">
+              </div>
+            </div>
+            <p class="hint">每次生成先在此范围内抽取一个整体密度，再独立随机决定每个颗粒是否出现。</p>
+          </div>
+        </section>
+
+        <section class="control-section">
+          <div class="section-heading">
+            <span class="section-index">03</span>
+            <h2>颗粒透明度</h2>
+          </div>
+          <div class="range-control">
+            <div class="range-title">
+              <label for="opacityMin">不透明度范围</label>
+              <span class="range-readout"><b id="opacityMinValue">1%</b><em>至</em><b id="opacityMaxValue">5%</b></span>
+            </div>
+            <div class="dual-fields">
+              <div class="range-field">
+                <small>最低不透明度</small>
+                <input id="opacityMin" type="range" min="0" max="100" step="1" value="1">
+              </div>
+              <div class="range-field">
+                <small>最高不透明度</small>
+                <input id="opacityMax" type="range" min="0" max="100" step="1" value="5">
+              </div>
+            </div>
+            <p class="hint">每个已出现的颗粒都会独立抽取透明度。数值越低，噪点越暗、越不显眼。</p>
+          </div>
+        </section>
+
+        <section class="control-section">
+          <div class="section-heading">
+            <span class="section-index">04</span>
+            <h2>画布尺寸</h2>
+          </div>
+          <div class="dimension-fields">
+            <label>
+              <span>宽度 (px)</span>
+              <input id="canvasWidth" class="text-input mono" type="number" min="256" max="8192" step="1" value="4096">
+            </label>
+            <span class="dimension-x">×</span>
+            <label>
+              <span>高度 (px)</span>
+              <input id="canvasHeight" class="text-input mono" type="number" min="256" max="8192" step="1" value="4096">
+            </label>
+          </div>
+          <div class="grain-row">
+            <label for="grainSize">颗粒尺寸</label>
+            <select id="grainSize" class="select-input">
+              <option value="1" selected>1 px · 细颗粒</option>
+              <option value="2">2 px</option>
+              <option value="3">3 px</option>
+              <option value="4">4 px</option>
+              <option value="6">6 px</option>
+              <option value="8">8 px · 粗颗粒</option>
+            </select>
+          </div>
+          <p class="hint">预览使用缩小后的画布；下载时按这里设置的完整分辨率重新生成。</p>
+        </section>
+
+        <div class="panel-actions">
+          <button id="generateBtn" class="button button-primary" type="button">
+            <span class="refresh-icon" aria-hidden="true">↻</span>
+            重新随机生成
+          </button>
+          <button id="downloadBaseBtn" class="button button-secondary" type="button">下载背景 PNG</button>
+        </div>
+        <p class="privacy-note"><span aria-hidden="true">◈</span> 所有噪点均在当前浏览器本地生成，不上传图片或参数。</p>
+      </aside>
+
+      <section class="workspace">
+        <div class="workspace-heading">
+          <div>
+            <span class="eyebrow">LIVE PREVIEW</span>
+            <h2>噪点预览</h2>
+            <p>两种颗粒方案使用独立随机样本，可分别导出透明图层。</p>
+          </div>
+          <div class="preview-status" id="previewStatus"><span class="status-dot"></span> 等待生成</div>
+        </div>
+
+        <div class="preview-grid">
+          <article class="preview-card">
+            <div class="preview-card-head">
+              <div>
+                <span class="variant-tag">VARIANT A</span>
+                <h3>白色噪点</h3>
+                <p>白色颗粒 · 随机透明度</p>
+              </div>
+              <span class="sample-density" id="whiteDensity">--</span>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="whitePreview" width="640" height="640" aria-label="白色噪点合成预览"></canvas>
+            </div>
+            <div class="preview-card-foot">
+              <button class="button button-secondary download-noise" data-mode="white" type="button">透明噪点 PNG</button>
+              <button class="button button-quiet download-composite" data-mode="white" type="button">合成 PNG</button>
+            </div>
+          </article>
+
+          <article class="preview-card">
+            <div class="preview-card-head">
+              <div>
+                <span class="variant-tag">VARIANT B</span>
+                <h3>灰阶噪点</h3>
+                <p>黑白灰颗粒 · 随机透明度</p>
+              </div>
+              <span class="sample-density" id="mixedDensity">--</span>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="mixedPreview" width="640" height="640" aria-label="灰阶噪点合成预览"></canvas>
+            </div>
+            <div class="preview-card-foot">
+              <button class="button button-secondary download-noise" data-mode="mixed" type="button">透明噪点 PNG</button>
+              <button class="button button-quiet download-composite" data-mode="mixed" type="button">合成 PNG</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="workflow-note">
+          <span class="workflow-icon">✳</span>
+          <div>
+            <strong>建议的图层顺序</strong>
+            <p>底色层 → 透明噪点层 → 绘画层。把噪点 PNG 导入 Krita 后，可以直接擦除局部颗粒，再在上方图层提取和绘制形状。</p>
+          </div>
+        </div>
+
+        <div class="export-note">
+          <span class="export-icon">↓</span>
+          <span>透明噪点 PNG 保留 Alpha 通道；合成 PNG 会将当前背景颜色与噪点合并。</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>BRAIN NOISE STUDIO</span>
+      <span>NO ACCOUNT · NO UPLOAD · LOCAL CANVAS RENDERING</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
